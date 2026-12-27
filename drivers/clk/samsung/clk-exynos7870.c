@@ -932,6 +932,11 @@ static const struct samsung_gate_clock cpucl0_gate_clks[] __initconst = {
  * table is what keeps the CPUs off those levels.
  */
 static const struct exynos_cpuclk_cfg_data exynos7870_cluster_clk_d[] __initconst = {
+	/*
+	 * 1690 MHz: no voltage in the fused ASV table, so only offered when a
+	 * board's device tree gives it one (an overclock, as a turbo OPP).
+	 */
+	{ 1690000, 0, 0 },
 	{ 1586000, 0, 0 },
 	{ 1482000, 0, 0 },
 	{ 1352000, 0, 0 },
