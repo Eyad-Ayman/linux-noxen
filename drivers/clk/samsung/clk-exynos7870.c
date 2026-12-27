@@ -1588,6 +1588,7 @@ static const unsigned long g3d_clk_regs[] __initconst = {
  * Descending order, as required by samsung_pll_round_rate().
  */
 static const struct samsung_pll_rate_table g3d_pll_rates[] __initconst = {
+	PLL_35XX_RATE(26000000U, 1146000000U, 573, 13, 0),
 	PLL_35XX_RATE(26000000U, 1001000000U, 154,  4, 0),
 	PLL_35XX_RATE(26000000U,  845000000U, 130,  4, 0),
 	PLL_35XX_RATE(26000000U,  728000000U, 112,  4, 0),
