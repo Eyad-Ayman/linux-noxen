@@ -80,6 +80,13 @@ static int init_state_node(struct cpuidle_state *idle_state,
 	if (of_property_read_bool(state_node, "local-timer-stop"))
 		idle_state->flags |= CPUIDLE_FLAG_TIMER_STOP;
 	/*
+	 * A state still being tested on this board: there, but off until
+	 * userspace writes 0 to its "disable" file, so a boot is the same
+	 * as without it
+	 */
+	if (of_property_read_bool(state_node, "noxen,off-at-boot"))
+		idle_state->flags |= CPUIDLE_FLAG_OFF;
+	/*
 	 * TODO:
 	 *	replace with kstrdup and pointer assignment when name
 	 *	and desc become string pointers
